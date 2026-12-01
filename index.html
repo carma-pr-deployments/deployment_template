@@ -1,95 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CARMA PR Deployments</title>
-    <style>
-      body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-      }
-      .container {
-        text-align: center;
-        max-width: 600px;
-        padding: 2rem;
-      }
-      .logo {
-        max-width: 300px;
-        margin-bottom: 2rem;
-      }
-      .title {
-        font-size: 28px;
-        color: #333;
-        margin-bottom: 1rem;
-        font-weight: bold;
-      }
-      .message {
-        font-size: 18px;
-        color: #666;
-        line-height: 1.6;
-        margin-bottom: 1.5rem;
-      }
-      .link {
-        display: inline-block;
-        margin-top: 1rem;
-        padding: 0.75rem 2rem;
-        background: #0366d6;
-        color: white;
-        text-decoration: none;
-        border-radius: 0.5rem;
-        font-weight: 600;
-        transition: background 0.3s;
-      }
-      .link:hover {
-        background: #0256c4;
-      }
-      .info {
-        margin-top: 2rem;
-        padding: 1rem;
-        background: #fff;
-        border-radius: 0.5rem;
-        font-size: 14px;
-        color: #666;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <img
-        src="https://cismet.de/images/cismet_signet_rgb_buntesC.png"
-        alt="cismet Logo"
-        class="logo"
-      />
-      <div class="title">CARMA PR Deployments</div>
-      <div class="message">
-        This is a preview deployment repository for CARMA pull requests.
-      </div>
-      <div class="message">
-        To access a specific PR deployment, use the URL format:<br />
-        <code
-          style="
-            background: #e8e8e8;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
-          "
-        >
-          /[PR_NUMBER]/
-        </code>
-      </div>
-      <a href="https://github.com/cismet/carma/pulls" class="link">
-        View Pull Requests →
-      </a>
-      <div class="info">
-        💡 Each pull request with a
-        <code>deploy: ["project1","project2"]</code> directive in its
-        description will have its projects deployed here automatically.
-      </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>carma PR preview · cismet</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem('carma-pr-dashboard:theme'); } catch { /* ignore */ }
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  })();
+</script>
+<link rel="stylesheet" href="/fonts/nunito-sans.css">
+<link rel="stylesheet" href="/deployment_template/page.css">
+</head>
+<body>
+<div class="bar">
+  <a href="https://cismet.de" aria-label="cismet GmbH"><img class="wm-light" src="/cismet-wordmark-light.svg" alt="cismet"><img class="wm-dark" src="/cismet-wordmark-dark.svg" alt="cismet"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <a class="app" href="/">carma PR previews</a>
+</div>
+
+<main>
+  <section id="pending" hidden>
+    <p class="kicker">carma · pull request <span id="pendingNumber"></span></p>
+    <h1>The preview of <span id="pendingApp"></span> is not published yet</h1>
+    <p>This repository was just created for the pull request. The first build replaces this page as soon as the deploy run has finished, usually within a few minutes. Reload the page then.</p>
+    <div class="actions">
+      <a class="btn primary" id="pendingPr" href="https://github.com/cismet/carma/pulls">Pull request</a>
+      <a class="btn" href="/">All open PRs and their previews</a>
     </div>
-  </body>
+  </section>
+
+  <section id="template">
+    <p class="kicker">carma · pull requests</p>
+    <h1>Template for the PR preview repositories</h1>
+    <p>Every pull request in <a href="https://github.com/cismet/carma">cismet/carma</a> that asks for a preview gets one repository per app in this organization, named <code>pr-&lt;number&gt;-&lt;app&gt;</code>. Each of them is created from this template.</p>
+    <ul>
+      <li><strong>Request a preview:</strong> put a line like <code class="nw">deploy: ["geoportal"]</code> or <code class="nw">deploy: ["geoportal","stories"]</code> into the pull request description.</li>
+      <li><strong>Address:</strong> <code>https://carma-pr-deployments.github.io/pr-&lt;number&gt;-&lt;app&gt;/</code>. The deploy run also posts it as a comment on the pull request.</li>
+      <li><strong>Updates:</strong> every new commit on the pull request replaces the build.</li>
+      <li><strong>Removal:</strong> the repository is deleted when the pull request is closed; a nightly sweep catches leftovers.</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="/">All open PRs and their previews</a>
+      <a class="btn" href="https://github.com/cismet/carma/pulls">Pull requests in cismet/carma</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  const m = location.pathname.match(/^\/pr-(\d+)-([^/]+)/);
+  if (m) {
+    const [, number, app] = m;
+    document.title = `PR #${number} ${app}: preview not published yet`;
+    document.getElementById('pendingNumber').textContent = `#${number}`;
+    document.getElementById('pendingApp').textContent = app;
+    const pr = document.getElementById('pendingPr');
+    pr.href = `https://github.com/cismet/carma/pull/${number}`;
+    pr.textContent = `Pull request #${number}`;
+    document.getElementById('pending').hidden = false;
+    document.getElementById('template').hidden = true;
+  }
+</script>
+</body>
 </html>

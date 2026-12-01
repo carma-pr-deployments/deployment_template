@@ -1,0 +1,36 @@
+/* Shared by index.html and 404.html of deployment_template. Tokens from cismet.de, same as https://carma-pr-deployments.github.io/ */
+:root {
+  color-scheme: dark;
+  --bg-center: #141416; --bg-edge: #060607; --ink: #dcd9d3; --ink-soft: #8f8b84; --claim: #6f6c66;
+  --line: #4a4a4f; --rule: #232327; --orange: #fa8f10; --link: #fa8f10; --bar-bg: #0a0a0bd1; --chip-bg: #ffffff0d;
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M26.5 30.5h8M30.5 26.5v8' stroke='white' stroke-opacity='0.06'/%3E%3C/svg%3E");
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg-center: #f4f4f1; --bg-edge: #e4e5e1; --ink: #2f2f31; --ink-soft: #5b5f63;
+  --line: #b4b7b2; --rule: #d3d5d0; --orange: #e57f00; --link: #a35500; --bar-bg: #eeefecdb; --chip-bg: #0000000a;
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M26.5 30.5h8M30.5 26.5v8' stroke='black' stroke-opacity='0.08'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html { background-color: var(--bg-edge); background-image: var(--cross), radial-gradient(75% 75% at 50% 45%, var(--bg-center), var(--bg-edge)); background-attachment: fixed, fixed; min-height: 100%; }
+body { margin: 0; color: var(--ink); font: 17px/1.6 "Nunito Sans Variable", "Avenir Next", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--chip-bg); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 5px; }
+.bar { position: sticky; top: 0; display: flex; align-items: center; gap: 1.25rem; padding: .9rem clamp(1.25rem, 4vw, 3rem); background: var(--bar-bg); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--rule); }
+.bar img { height: 1.5rem; display: block; }
+:root[data-theme=light] .wm-dark, :root:not([data-theme=light]) .wm-light { display: none; }
+.bar .sep { width: 1px; height: 1.4rem; background: var(--line); }
+.bar .app { color: var(--ink-soft); font-size: .95rem; letter-spacing: .04em; }
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem clamp(1.25rem, 4vw, 3rem); }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin: 0 0 .5rem; }
+h1 { margin: 0 0 1rem; font-size: 2rem; line-height: 1.2; }
+p, li { color: var(--ink-soft); }
+p strong, li strong { color: var(--ink); }
+ul { padding-left: 1.2rem; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+.btn { display: inline-flex; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 15px; }
+.btn:hover { text-decoration: none; border-color: var(--ink-soft); }
+.btn.primary { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 14%, transparent); }
+[hidden] { display: none !important; }
+.nw { white-space: nowrap; }
